@@ -1,0 +1,6 @@
+source('helper.R')
+hosp10_convergency_list <- readRDS('data/2024_12_11/hosp10_dat_list.rds')
+
+hosp10_res4_fe_sd <- mclapply(hosp10_convergency_list[[4]][c(401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450)], mc_var_decomp_fe_sd_f, mc.cores = 39, effect_type = 'fe', outcome_type = 'binary', n_inner = 1000, seed = 103200)
+saveRDS(hosp10_res4_fe_sd, file = 'output/0903/hosp10_res4_fe_sd_batch9.rds')
+
