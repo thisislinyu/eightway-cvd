@@ -209,10 +209,18 @@ model_colors <- c(
 )
 
 ## Appendix L: sampling distribution of variance components------
-seer_sample_dist <- ggplot(boot_res_all %>% filter(variance_type != "Race"), aes(x = variance_val, fill = effect_type)) +
+seer_sample_dist <- ggplot(boot_res_all %>% filter(variance_type != "Race"), aes(x = variance_val, fill = effect_type,linetype = effect_type)) +
   geom_density(alpha = 0.5) +
   ggh4x::facet_wrap2(~variance_type, scales = "free", ncol = 2) +
-  scale_fill_manual(values = model_colors, name = "Outcome Model") +
+  scale_linetype_manual(
+    values = c(
+      "Fixed-effect" = "solid",
+      "Random-effect" = "dashed",
+      "Random Forest" = "dotdash",
+      "XGBoost" = "dotted"
+    ),name = "Outcome Model"
+    )+
+ # scale_fill_manual(values = model_colors, name = "Outcome Model") +
   ylab("") +
   xlab("") +
   theme_bw() +
@@ -228,6 +236,8 @@ seer_sample_dist <- ggplot(boot_res_all %>% filter(variance_type != "Race"), aes
 
 
 seer_sample_dist
+
+ggsave(seer_sample_dist, file = here("figure", "result figure", "1017", "seer_sample_dist.pdf"), width = 16, height = 10, dpi = 300)
 
 ggsave(seer_sample_dist, file = here("figure", "result figure", "0806", "seer_sample_dist.png"), width = 16, height = 10, dpi = 300)
 ggsave(seer_sample_dist, file = "/Users/yulin/Dropbox/manuscript_1/Figures/FigA3_seer_sample_dist.png", width = 16, height = 10, dpi = 300)

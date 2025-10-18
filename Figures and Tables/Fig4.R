@@ -671,39 +671,91 @@ df_ratio_bin <- bin_long %>%
          diff = avg_se- mc_sd )
 
 ##### Figure 4----
-bin_diff_plot <- ggplot(df_ratio_bin, aes(x = n_sample, y = diff, color = component, group = component)) +
-  ggh4x::facet_wrap2(~n_hosp, scales = "free", ncol = 2)+
-  geom_line(size = 1) +
-  geom_point(size = 2) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
-  labs(
-    # title = "Ratio of Monte Carlo SD / Average SE by Component",
-    x = "Sample size",
-    y = "mc_sd / avg_se",
-    color = "Component"
-  ) +
-  ylab("Difference between Monte Carlo SD and Averaged SE")+
-  # ylim(c(-0.1,0.1))+
-  theme_bw()+
-  scale_color_manual(
-    values = c(
-      "Group indirect effect"   = "#1f77b4",
-      "Group direct effect"     = "#ff7f0e",
-      "Group covariance"        = "#2ca02c",
-      "Main hospital effect"    = "#d62728",
-      "Effect modification"     = "#9467bd",
-      "Differential selection"  = "#8c564b",
-      "Case-mix"                = "#e377c2",
-      "Residual"                = "#7f7f7f"
-    )
-  )+
-  theme(#legend.position = "bottom",
-    
+
+library(ggplot2)
+library(ggh4x)
+
+
+
+
+df_ratio_bin$Component = df_ratio_bin$component
+
+bin_diff_plot <- ggplot(df_ratio_bin, aes(
+  x = n_sample, y = diff,
+  group = Component,
+  shape = Component, fill = Component, linetype = Component
+)) +
+  ggh4x::facet_wrap2(~n_hosp, scales = "free", ncol = 2) +
+  geom_line(size = 0.6, color = "black") +
+  geom_point(size = 2.5, stroke = 0.6, color = "black") +
+  scale_shape_manual(values = c(21, 22, 23, 24, 25, 0, 5, 7)) +  
+  # scale_linetype_manual(values = c(
+  #   "solid", "dashed", "dotted", "dotdash",
+  #   "longdash", "twodash", "solid", "dashed"
+  # )) +
+  scale_fill_grey(start = 0.9, end = 0.3) +
+  theme_bw(base_size = 11) +
+  theme(
     axis.text = element_text(size = 14),  
     axis.title = element_text(size = 14), 
     strip.text = element_text(size = 16),  
     legend.text = element_text(size = 14), 
-    legend.title = element_text(size = 14))
-ggsave(bin_diff_plot,file = here("figure","result figure","0827","bin_diff_plot.png"),width= 16, height = 10, dpi = 300)
+    legend.title = element_text(size = 14),
+    legend.position = "bottom",
+    # legend.title = element_blank(),
+    panel.grid.minor = element_blank(),
+    strip.background = element_rect(fill = "grey90", color = NA)
+  ) +
+  xlab("Sample size")+
+  ylab("Difference between Monte Carlo SD and Averaged SE")
 
-bin_diff_plot
+
+ggsave(
+  bin_diff_plot,
+  filename = here("figure","result figure","1017","bin_diff_plot.pdf"),
+  width = 16,
+  height = 8
+)
+
+# ## colored
+# bin_diff_plot <- ggplot(df_ratio_bin, aes(x = n_sample, y = diff, group = component,
+#                                           shape = component)) +
+#   ggh4x::facet_wrap2(~n_hosp, scales = "free", ncol = 2)+
+#   geom_line(size = 0.5) +
+#   geom_point(size = 2, fill = "white") +
+#   geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
+#   scale_linetype_manual(values = c(
+#     "solid", "dashed", "dotted", "dotdash", 
+#     "longdash", "twodash", "solid", "dashed"
+#   ))
+#   labs(
+#     # title = "Ratio of Monte Carlo SD / Average SE by Component",
+#     x = "Sample size",
+#     y = "mc_sd / avg_se",
+#     color = "Component"
+#   ) +
+#   ylab("Difference between Monte Carlo SD and Averaged SE")+
+#   # ylim(c(-0.1,0.1))+
+#   theme_bw()+
+#   scale_color_manual(
+#     values = c(
+#       "Group indirect effect"   = "#1f77b4",
+#       "Group direct effect"     = "#ff7f0e",
+#       "Group covariance"        = "#2ca02c",
+#       "Main hospital effect"    = "#d62728",
+#       "Effect modification"     = "#9467bd",
+#       "Differential selection"  = "#8c564b",
+#       "Case-mix"                = "#e377c2",
+#       "Residual"                = "#7f7f7f"
+#     )
+#   )+
+#   theme(#legend.position = "bottom",
+#     
+#     axis.text = element_text(size = 14),  
+#     axis.title = element_text(size = 14), 
+#     strip.text = element_text(size = 16),  
+#     legend.text = element_text(size = 14), 
+#     legend.title = element_text(size = 14))
+# ggsave(bin_diff_plot,file = here("figure","result figure","0827","bin_diff_plot.png"),width= 16, height = 10, dpi = 300)
+# 
+# bin_diff_plot

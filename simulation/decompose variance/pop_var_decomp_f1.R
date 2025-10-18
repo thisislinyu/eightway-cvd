@@ -526,16 +526,30 @@ pop_var_decomp_f1 <- function(pop_dat, ## dataframe, population data
   
   var_covariate <- var(E_mu_Z_x)# sum((E_mu_Z_x - mean(E_mu_Z_x))^2)/(1/(nrow(pop_dat)-1))
   
+  ## calculate lhs
+  if(outcome_type == "binary"){
+    out_numeric <- as.numeric(pop_dat$true_Y_bin)
+    var_margin_lhs <- mean((out_numeric- mean(out_numeric))^2)
+  }else{
+    out_numeric <- as.numeric(pop_dat$true_Y_cont)
+    var_margin_lhs <- mean((out_numeric- mean(out_numeric))^2)
+  }
+  
+  
+  
   var_margin <- avg_var_decomp["var_decomp"] + var_covariate
   
-  var_res <- c(var_margin,avg_var_decomp,var_covariate )
+  var_res <- c(var_margin_lhs,var_margin,avg_var_decomp,var_covariate )
+  
+ 
   
   
-  names(var_res) <- c("var_margin", "var_explained_unexplained", ##var_decomp_left = var_explain + var_resid
+  names(var_res) <- c("var_margin_lhs","var_margin", "var_explained_unexplained", ##var_decomp_left = var_explain + var_resid
                       "var_decomp_sum",
                       "var_race","var_em","var_hosp","var_cor","var_resid","var_covariate")
   
   var_race_mediation <- apply(var_race_summary,2,mean)
+
   
   res <- c(var_res,var_race_mediation)
   res
@@ -544,45 +558,45 @@ pop_var_decomp_f1 <- function(pop_dat, ## dataframe, population data
 
 ##alternative decomposition--------
 
-
-alter_true_pop_hosp5_decomp_binary <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp5"]], ## dataframe, population data
-                                                   outcome_coef_vec = pop_params_list[["hosp5"]]$outcome_coef_vec,
-                                                   treat_coef_matrix = pop_params_list[["hosp5"]]$treat_coef_matrix,
-                                                   outcome_type = "binary",
-                                                   alter = TRUE
-)
-
-
-alter_true_pop_hosp5_decomp_cont <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp5"]], ## dataframe, population data
-                                                 outcome_coef_vec = pop_params_list[["hosp5"]]$outcome_coef_vec,
-                                                 treat_coef_matrix = pop_params_list[["hosp5"]]$treat_coef_matrix,
-                                                 outcome_type = "cont",
-                                                 alter = TRUE
-)
-
-
-
-
-
-
-
-alter_true_pop_hosp10_decomp_binary <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp10"]], ## dataframe, population data
-                                                    outcome_coef_vec = pop_params_list[["hosp10"]]$outcome_coef_vec,
-                                                    treat_coef_matrix = pop_params_list[["hosp10"]]$treat_coef_matrix,
-                                                    outcome_type = "binary",
-                                                    alter = TRUE
-)
-
-alter_true_pop_hosp10_decomp_cont <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp10"]], ## dataframe, population data
-                                                  outcome_coef_vec = pop_params_list[["hosp10"]]$outcome_coef_vec,
-                                                  treat_coef_matrix = pop_params_list[["hosp10"]]$treat_coef_matrix,
-                                                  outcome_type = "cont",
-                                                  alter = TRUE
-)
-
-
-
-
-
-
-
+# 
+# alter_true_pop_hosp5_decomp_binary <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp5"]], ## dataframe, population data
+#                                                    outcome_coef_vec = pop_params_list[["hosp5"]]$outcome_coef_vec,
+#                                                    treat_coef_matrix = pop_params_list[["hosp5"]]$treat_coef_matrix,
+#                                                    outcome_type = "binary",
+#                                                    alter = TRUE
+# )
+# 
+# 
+# alter_true_pop_hosp5_decomp_cont <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp5"]], ## dataframe, population data
+#                                                  outcome_coef_vec = pop_params_list[["hosp5"]]$outcome_coef_vec,
+#                                                  treat_coef_matrix = pop_params_list[["hosp5"]]$treat_coef_matrix,
+#                                                  outcome_type = "cont",
+#                                                  alter = TRUE
+# )
+# 
+# 
+# 
+# 
+# 
+# 
+# 
+# alter_true_pop_hosp10_decomp_binary <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp10"]], ## dataframe, population data
+#                                                     outcome_coef_vec = pop_params_list[["hosp10"]]$outcome_coef_vec,
+#                                                     treat_coef_matrix = pop_params_list[["hosp10"]]$treat_coef_matrix,
+#                                                     outcome_type = "binary",
+#                                                     alter = TRUE
+# )
+# 
+# alter_true_pop_hosp10_decomp_cont <-  pop_var_decomp_f1(pop_dat = pop_list[["hosp10"]], ## dataframe, population data
+#                                                   outcome_coef_vec = pop_params_list[["hosp10"]]$outcome_coef_vec,
+#                                                   treat_coef_matrix = pop_params_list[["hosp10"]]$treat_coef_matrix,
+#                                                   outcome_type = "cont",
+#                                                   alter = TRUE
+# )
+# 
+# 
+# 
+# 
+# 
+# 
+# 

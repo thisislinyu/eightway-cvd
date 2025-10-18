@@ -1,8 +1,8 @@
 ## hosp = 5, race = 3-----------------
-source("R/generate_pop_data.R")
-source("R/pop_params_list.R")
-source("R/disparity_sim_f1.R")
-source("R/replicate_sim_f.R")
+# source("R/generate_pop_data.R")
+# source("R/pop_params_list.R")
+# source("R/disparity_sim_f1.R")
+# source("R/replicate_sim_f.R")
 #### hosp5, race = 3 replicates
 
 n_replicate <- 1000

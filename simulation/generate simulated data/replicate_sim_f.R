@@ -9,7 +9,7 @@
 #' @export
 #'
 #' @examples
-source("R/disparity_sim_f1.R")
+# source("R/disparity_sim_f1.R")
 replicate_sim_f <- function(param_list, n_replicate,treat_dep_Z, n_core){
   
   mclapply(1:n_replicate, function(i) {

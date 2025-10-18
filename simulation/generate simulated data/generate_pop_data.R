@@ -1,8 +1,8 @@
 # generate pop data---2025-02-02
-library(here)
-source(here("R", "libs.R"))
-source(here("R", "pop_params_list.R"))
-source(here("R", "disparity_sim_f1.R"))
+# library(here)
+# source(here("R", "libs.R"))
+# source(here("R", "pop_params_list.R"))
+# source(here("R", "disparity_sim_f1.R"))
 ## hosp = 5, race = 3-----------------
 
 pop_list <- mclapply(pop_params_list, function(param) {
