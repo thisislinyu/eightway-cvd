@@ -171,16 +171,16 @@ long_sim_res$variance_type <- factor(
 long_sim_res <- long_sim_res %>%
   mutate(
     model_type = case_when(
-      effect_type == "fe" ~ "Fixed-effect",
-      effect_type == "re" ~ "Random-effect",
+      effect_type == "fe" ~ "Fixed-effects",
+      effect_type == "re" ~ "Random-effects",
       grepl("^rf", effect_type) ~ "Random Forests",
       grepl("^xgboost", effect_type) ~ "XGBoost"
     )
   )
 
 long_sim_res$model_type <- factor(long_sim_res$model_type,
-                                  levels = c("Fixed-effect", "Random-effect", "Random Forests", "XGBoost"),
-                                  labels = c("Fixed-effect", "Random-effect", "Random Forests", "XGBoost")
+                                  levels = c("Fixed-effects", "Random-effects", "Random Forests", "XGBoost"),
+                                  labels = c("Fixed-effects", "Random-effects", "Random Forests", "XGBoost")
 )
 
 
@@ -212,8 +212,8 @@ var_decomp_res_cont_hosp5 <- ggplot(long_sim_res %>% filter(!variance_type %in% 
                       "xgboost_eta0.4" , "rf_mtry5","xgboost_eta0.7"
                     ),
                     labels = c(
-                      "fe" = "Fixed-effect",
-                      "re" = "Random-effect",
+                      "fe" = "Fixed-effects",
+                      "re" = "Random-effects",
                       "rf_mtry3" = "RF (mtry = 3)",
                       "xgboost_eta0.2" = "XGBoost (eta = 0.2)",
                       "rf_mtry4" = "RF (mtry = 4)",
@@ -237,9 +237,9 @@ var_decomp_res_cont_hosp5 <- ggplot(long_sim_res %>% filter(!variance_type %in% 
       "rf_mtry3"  = 21,
       "rf_mtry4"  = 22,
       "rf_mtry5"  = 24,
-      "xgboost_eta0.2"= 6,
-      "xgboost_eta0.4"= 18,
-      "xgboost_eta0.7"=  8
+      "xgboost_eta0.2"= 16,
+      "xgboost_eta0.4"= 15,
+      "xgboost_eta0.7"=  17
     ),
     name = "Outcome Model",
     breaks  = c(
@@ -247,8 +247,8 @@ var_decomp_res_cont_hosp5 <- ggplot(long_sim_res %>% filter(!variance_type %in% 
       "xgboost_eta0.4" , "rf_mtry5","xgboost_eta0.7"
     ),
     labels = c(
-      "fe" = "Fixed-effect",
-      "re" = "Random-effect",
+      "fe" = "Fixed-effects",
+      "re" = "Random-effects",
       "rf_mtry3" = "RF (mtry = 3)",
       "xgboost_eta0.2" = "XGBoost (eta = 0.2)",
       "rf_mtry4" = "RF (mtry = 4)",
@@ -463,16 +463,16 @@ long_sim_res$effect_type <- factor(long_sim_res$effect_type,
 long_sim_res <- long_sim_res %>%
   mutate(
     model_type = case_when(
-      effect_type == "fe" ~ "Fixed-effect",
-      effect_type == "re" ~ "Random-effect",
+      effect_type == "fe" ~ "Fixed-effects",
+      effect_type == "re" ~ "Random-effects",
       grepl("^rf", effect_type) ~ "Random Forests",
       grepl("^xgboost", effect_type) ~ "XGBoost"
     )
   )
 
 long_sim_res$model_type <- factor(long_sim_res$model_type,
-                                  levels = c("Fixed-effect", "Random-effect", "Random Forests", "XGBoost"),
-                                  labels = c("Fixed-effect", "Random-effect", "Random Forests", "XGBoost")
+                                  levels = c("Fixed-effects", "Random-effects", "Random Forests", "XGBoost"),
+                                  labels = c("Fixed-effects", "Random-effects", "Random Forests", "XGBoost")
 )
 
 
@@ -507,8 +507,8 @@ long_sim_res$model_type <- factor(long_sim_res$model_type,
                       "xgboost0.5" , "rf_mtry6","xgboost0.6"
                     ),
                     labels = c(
-                      "fe" = "Fixed-effect",
-                      "re" = "Random-effect",
+                      "fe" = "Fixed-effects",
+                      "re" = "Random-effects",
                       "rf_mtry4" = "RF (mtry = 4)",
                       "xgboost0.7" = "XGBoost (eta = 0.7)",
                       "rf_mtry5" = "RF (mtry = 5)",
@@ -532,9 +532,9 @@ long_sim_res$model_type <- factor(long_sim_res$model_type,
       "rf_mtry4"  = 21,
       "rf_mtry5"  = 22,
       "rf_mtry6"  = 24,
-      "xgboost0.7"= 6,
-      "xgboost0.5"= 18,
-      "xgboost0.6"=  8
+      "xgboost0.7"= 16,
+      "xgboost0.5"= 15,
+      "xgboost0.6"=  17
     ),
     name = "Outcome Model",
     breaks  = c(
@@ -542,8 +542,8 @@ long_sim_res$model_type <- factor(long_sim_res$model_type,
       "xgboost0.5" , "rf_mtry6","xgboost0.6"
     ),
     labels = c(
-      "fe" = "Fixed-effect",
-      "re" = "Random-effect",
+      "fe" = "Fixed-effects",
+      "re" = "Random-effects",
       "rf_mtry4" = "RF (mtry = 4)",
       "xgboost0.7" = "XGBoost (eta = 0.7)",
       "rf_mtry5" = "RF (mtry = 5)",
